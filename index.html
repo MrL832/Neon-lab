@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Lock the viewport a little so rapid taps don't trigger zoom on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07071a" />
+  <meta name="description" content="Neon Lab - a retro synthwave KS3 maths revision game." />
+  <title>Neon Lab · KS3 Maths</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative animated background grid (purely visual) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- ================= TITLE / MENU SCREEN ================= -->
+    <section id="screen-title" class="screen active">
+      <header class="brand">
+        <h1 class="logo">NEON<span>LAB</span></h1>
+        <p class="tagline">KS3 Maths · Synthwave Revision</p>
+      </header>
+
+      <div class="panel">
+        <h2 class="panel-title">Choose a Mode</h2>
+        <div id="mode-list" class="mode-list"></div>
+
+        <h2 class="panel-title">Difficulty</h2>
+        <div id="diff-list" class="diff-list"></div>
+
+        <div class="best-row">
+          <span>Best Score</span>
+          <strong id="best-score">0</strong>
+        </div>
+
+        <button id="start-btn" class="btn primary big">START</button>
+        <button id="mute-title" class="btn ghost">SOUND: ON</button>
+      </div>
+
+      <p class="footnote">Best scores save automatically on this device.</p>
+    </section>
+
+    <!-- ================= GAME SCREEN ================= -->
+    <section id="screen-game" class="screen">
+      <header id="hud">
+        <button id="back-btn" class="btn icon" title="Back to menu" aria-label="Back to menu">◀</button>
+        <div class="hud-block">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">COMBO</span>
+          <span id="hud-combo" class="hud-value">x1</span>
+        </div>
+        <div id="hud-lives" class="hearts" aria-label="Lives remaining"></div>
+        <button id="mute-game" class="btn icon" title="Toggle sound" aria-label="Toggle sound">♪</button>
+      </header>
+
+      <!-- Per-question countdown -->
+      <div id="timer-wrap" class="timer-wrap"><div id="timer-bar" class="timer-bar"></div></div>
+
+      <!-- Shows which mode/round is active -->
+      <div id="mode-banner" class="mode-banner"></div>
+
+      <!-- The active puzzle lives here (rebuilt every question) -->
+      <div id="play-area" class="play-area"></div>
+    </section>
+
+    <!-- ================= GAME OVER / SUMMARY SCREEN ================= -->
+    <section id="screen-over" class="screen">
+      <div class="panel over-panel">
+        <h2 class="over-title">GAME OVER</h2>
+        <p id="over-sub" class="over-sub">Nice run!</p>
+
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-label">SCORE</span><span id="stat-score" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">ACCURACY</span><span id="stat-acc" class="stat-value">0%</span></div>
+          <div class="stat"><span class="stat-label">BEST</span><span id="stat-best" class="stat-value">0</span></div>
+        </div>
+
+        <div id="missed-wrap" class="missed-wrap"></div>
+
+        <div class="over-actions">
+          <button id="again-btn" class="btn primary">PLAY AGAIN</button>
+          <button id="menu-btn" class="btn ghost">MENU</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
