@@ -167,8 +167,9 @@ const S = {
 
   // active question
   activeMode: "likes",
-  qStart: 0,
-  qDuration: 0,
+  qRemain: 0,           // ms left on the current question
+  lastTs: null,         // last frame timestamp (for delta timing)
+  qDuration: 0,         // question length in seconds (for the bar %)
   transitioning: false,
   timedOut: false,
   missRecorded: false,
@@ -745,9 +746,11 @@ function generateQuestion() {
     renderFactors();
   }
 
-  // Start the countdown.
+  // Start the countdown (timed by frame deltas, so it doesn't rely on the
+  // rAF clock and performance.now() sharing the same time origin).
   S.qDuration = qDuration(m, S.difficulty);
-  S.qStart = performance.now();
+  S.qRemain = S.qDuration * 1000;
+  S.lastTs = null;
   S.transitioning = false;
   setTimer(100);
 }
@@ -779,12 +782,22 @@ function setTimer(pct) {
 /* --- Main loop --- */
 function tick(ts) {
   requestAnimationFrame(tick);
+
+  // Track the frame-to-frame delta from a SINGLE clock source.
+  const dt = S.lastTs === null ? 0 : ts - S.lastTs;
+  S.lastTs = ts;
+
   if (!S.running || S.transitioning || S.timedOut) return;
-  // ts - S.qStart is in MILLISECONDS; S.qDuration is in SECONDS — divide to match.
-  const elapsed = (ts - S.qStart) / 1000;
-  const remain = Math.max(0, S.qDuration - elapsed);
-  setTimer((remain / S.qDuration) * 100);
-  if (remain <= 0) { S.timedOut = true; handleTimeout(); }
+
+  // Only ever accumulate frame deltas — never compare the rAF timestamp with
+  // performance.now(), which may sit on a different time origin.
+  // Skip absurd gaps (e.g. tab was backgrounded) so the timer pauses instead
+  // of instantly expiring.
+  if (dt > 0 && dt < 5000) S.qRemain -= dt;
+  if (S.qRemain < 0) S.qRemain = 0;
+
+  setTimer((S.qRemain / (S.qDuration * 1000)) * 100);
+  if (S.qRemain <= 0) { S.timedOut = true; handleTimeout(); }
 }
 
 /* --- HUD --- */
