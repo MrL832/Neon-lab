@@ -946,6 +946,7 @@ function toggleMute() {
 }
 
 function boot() {
+  console.info("Neon Lab · build 3 (delta countdown timer)");
   buildMenu();
 
   // First gesture unlocks the audio context (browsers require this).
