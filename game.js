@@ -780,7 +780,9 @@ function setTimer(pct) {
 function tick(ts) {
   requestAnimationFrame(tick);
   if (!S.running || S.transitioning || S.timedOut) return;
-  const remain = Math.max(0, S.qDuration - (ts - S.qStart));
+  // ts - S.qStart is in MILLISECONDS; S.qDuration is in SECONDS — divide to match.
+  const elapsed = (ts - S.qStart) / 1000;
+  const remain = Math.max(0, S.qDuration - elapsed);
   setTimer((remain / S.qDuration) * 100);
   if (remain <= 0) { S.timedOut = true; handleTimeout(); }
 }
