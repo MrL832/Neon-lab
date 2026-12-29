@@ -709,10 +709,12 @@ function onWaveClear() {
   nextQuestion(800);
 }
 
-/* --- Question timer length --- */
+/* --- Question timer length (seconds) --- */
+/* Generous timings — this is a revision game, not a reflex test.
+   Board modes (Like Terms, Factors) need extra time to scan every tile. */
 function qDuration(mode, diff) {
-  const base = { easy: 20, medium: 16, hard: 13 }[diff];
-  return (mode === "likes" || mode === "factors") ? base + 8 : base;
+  const base = { easy: 45, medium: 35, hard: 26 }[diff];
+  return (mode === "likes" || mode === "factors") ? base + 20 : base;
 }
 
 /* --- Build + show the next question --- */
